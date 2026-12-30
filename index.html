@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>صفحة خاصة</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:#f3eceb;color:#2a151b;font:18px/1.8 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+#b{width:86%;max-width:380px;text-align:center}
+#t{margin:0 0 14px}
+#r{height:6px;border-radius:3px;background:#e2d3d3;overflow:hidden}
+#p{height:100%;width:0;background:#8a1f3f}
+#g{display:none;font:inherit;color:#fff;background:#8a1f3f;border:0;border-radius:9px;padding:10px 26px}
+@media (prefers-color-scheme:dark){body{background:#150a0e;color:#f3e8e8}#r{background:#46303a}#p{background:#f0a3b0}}
+</style>
+</head>
+<body>
+<div id="b"><p id="t" role="status">لحظة، الصفحة تفتح…</p><div id="r"><div id="p"></div></div><button id="g" type="button">جرّب مرة ثانية</button></div>
+<noscript>شغّل JavaScript في المتصفح عشان تفتح الصفحة.</noscript>
+<script>
+(function(){
+var S="page-key",$=function(i){return document.getElementById(i)};
+function msg(t,again){$("t").textContent=t;$("r").style.display="none";$("g").style.display=again?"inline-block":"none"}
+$("g").onclick=function(){location.reload()};
+addEventListener("hashchange",function(){location.reload()});
+function get(){try{return localStorage.getItem(S)||""}catch(e){return""}}
+function put(k){try{k?localStorage.setItem(S,k):localStorage.removeItem(S)}catch(e){}}
+var m=/^#([a-z0-9]{32})(?![a-z0-9])/.exec(location.hash),key=m?m[1]:get();
+if(!key){msg("هذي صفحة خاصة، والرابط اللي عندك ناقص. اطلب الرابط كامل من اللي أرسله لك، وافتحه مثل ما هو.");return}
+var C=window.crypto&&(crypto.subtle||crypto.webkitSubtle);
+if(!C||!window.TextDecoder||!window.Uint8Array){msg("متصفحك قديم وما يقدر يفتح الصفحة. حدّث Chrome وجرّب مرة ثانية.");return}
+var zip=typeof DecompressionStream==="function"&&typeof Response==="function";
+var x=new XMLHttpRequest();
+x.open("GET",zip?"upload-de74ce6da0b84042.bin":"upload-b6ffed719bc1a3aa.bin");x.responseType="arraybuffer";
+x.onprogress=function(e){var n=e.lengthComputable?e.total:(zip?4424445:6228480);$("p").style.width=Math.min(100,100*e.loaded/n)+"%"};
+x.onerror=x.onabort=function(){msg("ما تحمّلت الصفحة. شيّك على النت.",true)};
+x.onload=function(){
+ if(x.status!==200||!x.response){x.onerror();return}
+ var u=new Uint8Array(x.response),raw=new Uint8Array(key.length);
+ for(var i=0;i<key.length;i++)raw[i]=key.charCodeAt(i);
+ C.digest({name:"SHA-256"},raw).then(function(h){return C.importKey("raw",h,{name:"AES-GCM"},false,["decrypt"])})
+ .then(function(k){return C.decrypt({name:"AES-GCM",iv:u.subarray(0,12),tagLength:128},k,u.subarray(12))})
+ .then(function(d){
+  put(key);
+  if(!m)try{history.replaceState(null,"","#"+key)}catch(e){}
+  return zip?new Response(new Response(d).body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer():d
+ },function(){if(key===get())put("");msg("الرابط هذا ما يفتح الصفحة. اطلب الرابط كامل من اللي أرسله لك.");throw 0})
+ .then(function(d){var s=new TextDecoder("utf-8").decode(d);document.open();document.write(s);document.close()})
+ ["catch"](function(e){if(e!==0)msg("صار خطأ وما فتحت الصفحة. جرّب متصفح Chrome محدّث.",true)})
+};
+x.send();
+})();
+</script>
+</body>
+</html>
