@@ -34,8 +34,8 @@ var C=window.crypto&&(crypto.subtle||crypto.webkitSubtle);
 if(!C||!window.TextDecoder||!window.Uint8Array){msg("متصفحك قديم وما يقدر يفتح الصفحة. حدّث Chrome وجرّب مرة ثانية.");return}
 var zip=typeof DecompressionStream==="function"&&typeof Response==="function";
 var x=new XMLHttpRequest();
-x.open("GET",zip?"upload-de74ce6da0b84042.bin":"upload-b6ffed719bc1a3aa.bin");x.responseType="arraybuffer";
-x.onprogress=function(e){var n=e.lengthComputable?e.total:(zip?4424445:6228480);$("p").style.width=Math.min(100,100*e.loaded/n)+"%"};
+x.open("GET",zip?"upload-b7c9db53224b86ed.bin":"upload-0467529e6b9b5308.bin");x.responseType="arraybuffer";
+x.onprogress=function(e){var n=e.lengthComputable?e.total:(zip?6118417:9199293);$("p").style.width=Math.min(100,100*e.loaded/n)+"%"};
 x.onerror=x.onabort=function(){msg("ما تحمّلت الصفحة. شيّك على النت.",true)};
 x.onload=function(){
  if(x.status!==200||!x.response){x.onerror();return}
